@@ -11,6 +11,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "exactextract/src/geos_utils.h"
+#include "exactextract/src/raster_cell_intersection.h"
 #include "raster_utils.h"
 
 using Grid = exactextract::Grid<exactextract::bounded_extent>;
@@ -115,4 +117,29 @@ Rcpp::NumericVector get_cell_numbers(Rcpp::S4 & rast, Grid grid) {
   Rcpp::IntegerVector rows = rows_for_y(rast, grid);
 
   return cellFromRowCol(rast, rows, cols);
+}
+
+exactextract::Raster<float> raster_cell_intersection_geos(const Grid& grid,
+                                                          GEOSContextHandle_t handle,
+                                                          const GEOSGeometry* geom)
+{
+#if (GEOS_VERSION_MAJOR > 3 || (GEOS_VERSION_MAJOR == 3 && GEOS_VERSION_MINOR >= 14))
+    const auto bbox = exactextract::geos_get_box(handle, geom);
+    const auto cov_grid = grid.crop(bbox);
+
+    exactextract::Matrix<float> buf(cov_grid.rows(), cov_grid.cols());
+    GEOSGridIntersectionFractions_r(handle,
+                                    geom,
+                                    cov_grid.extent().xmin,
+                                    cov_grid.extent().ymin,
+                                    cov_grid.extent().xmax,
+                                    cov_grid.extent().ymax,
+                                    cov_grid.cols(),
+                                    cov_grid.rows(),
+                                    buf.data());
+
+    return { std::move(buf), cov_grid };
+#else
+    return exactextract::raster_cell_intersection(grid, handle, geom);
+#endif
 }

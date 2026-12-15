@@ -57,3 +57,17 @@ make_square_rast <- function(vals, crs=default_proj) {
   terra::values(x) <- vals
   x
 }
+
+require_geos_version <- function(required_version) {
+    if (!exists("CPL_geos_version", env=asNamespace("sf"))) {
+      skip(paste("Requires GEOS >=", required_version, "but version is", geos_ver))
+    }
+
+    geos_ver <- sf:::CPL_geos_version(runtime=TRUE)
+    geos_ver <- regmatches(geos_ver, regexpr("[0-9\\.]+", geos_ver))
+
+    if (compareVersion(geos_ver, required_version) < 0) {
+      skip(paste("Requires GEOS >=", required_version, "but version is", geos_ver))
+    }
+}
+
