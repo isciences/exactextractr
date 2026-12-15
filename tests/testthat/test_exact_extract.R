@@ -1244,4 +1244,3 @@ test_that("append_cols works correctly when summary function returns data frame 
   expect_equal(class(result$x), 'character')
   expect_equal(class(result$x2), 'numeric')
 })
-

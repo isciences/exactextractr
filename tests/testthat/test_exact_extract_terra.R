@@ -124,3 +124,10 @@ test_that('include_* arguments supported for terra inputs', {
     exact_extract(ras, circ, include_cell = TRUE, include_xy = TRUE)
   )
 })
+
+test_that("issue #119 resolved", {
+
+    y <- sf::st_as_sfc("POLYGON ((0.3 0.3, 4.7 0.3, 2.5 6.2, 0.3 0.3))")
+    x <- terra::setValues(terra::rast(terra::ext(0, 10, 0, 10), ncols = 100, nrows = 100), seq_len(1e4))
+    z <- exact_extract(x, y) # no crash
+})

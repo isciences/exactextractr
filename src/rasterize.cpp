@@ -32,7 +32,7 @@ void CPP_update_max_coverage(Rcpp::NumericVector & extent,
 
   auto grid = make_grid(extent, res);
 
-  auto coverage_fraction = exactextract::raster_cell_intersection(grid, geos.handle, read_wkb(geos.handle, wkb).get());
+  auto coverage_fraction = raster_cell_intersection_geos(grid, geos.handle, read_wkb(geos.handle, wkb).get());
 
   auto ix = grid.row_offset(coverage_fraction.grid());
   auto jx = grid.col_offset(coverage_fraction.grid());
