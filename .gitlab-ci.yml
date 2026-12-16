@@ -35,9 +35,9 @@ pages:
   stage: deploy
   image: rocker/geospatial:latest
   script:
-    - apt-get update && apt-get install --no-install-recommends -y libharfbuzz-dev libfribidi-dev
+    - apt-get update && apt-get install --no-install-recommends -y libharfbuzz-dev libfribidi-dev r-cran-devtools
+    - R -e "install.packages(c('remotes', 'raster', 'terra', 'ncdf4', 'pkgdown'))"
     - R -e "remotes::install_deps(dependencies = TRUE)"
-    - R -e "install.packages('pkgdown')"
     - R -e "devtools::document()"
     - R -e "pkgdown::build_site()"
     - mkdir -p public
