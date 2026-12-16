@@ -17,6 +17,7 @@
 
 #include <memory.h>
 
+#include "geos_r.h"
 #include "exactextract/src/grid.h"
 #include "exactextract/src/raster.h"
 #include "exactextract/src/raster_area.h"
@@ -42,6 +43,12 @@ Rcpp::NumericVector get_y_values(Rcpp::S4 & rast, exactextract::Grid<exactextrac
 
 // Return a vector of cell numbers in 'rast' for each cell in 'grid'
 Rcpp::NumericVector get_cell_numbers(Rcpp::S4 & rast, exactextract::Grid<exactextract::bounded_extent> grid);
+
+// Adapter function to mimic the interface of exactextract::raster_cell_intersection, but
+// delegating the implementation to GEOS if supported.
+exactextract::Raster<float> raster_cell_intersection_geos(const exactextract::Grid<exactextract::bounded_extent>& grid,
+                                                          GEOSContextHandle_t handle,
+                                                          const GEOSGeometry* geom);
 
 // Construct a row-major vector of the values in 'r'
 template<typename T>

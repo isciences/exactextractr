@@ -33,7 +33,7 @@ Rcpp::S4 CPP_coverage_fraction(Rcpp::S4 & rast,
     Rcpp::Environment xx = Rcpp::Environment::namespace_env("exactextractr");
 
     auto grid = make_grid(rast);
-    auto coverage_fraction = raster_cell_intersection(grid, geos.handle, read_wkb(geos.handle, wkb).get());
+    auto coverage_fraction = raster_cell_intersection_geos(grid, geos.handle, read_wkb(geos.handle, wkb).get());
 
     if (crop) {
       grid = coverage_fraction.grid();

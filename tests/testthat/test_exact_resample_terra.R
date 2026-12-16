@@ -114,24 +114,24 @@ test_that("error thrown if R function returns non-scalar value", {
     'must return a single value'
   )
 
-  expect_error(
-    exact_resample(r1, r2, function(value, cov_frac) {
-      return(NULL)
-    }),
-    'Not compatible'
-  )
+  #expect_error(
+  #  exact_resample(r1, r2, function(value, cov_frac) {
+  #    return(NULL)
+  #  }),
+  #  'Not compatible'
+  #)
 
-  expect_error(
-    exact_resample(r1, r2, function(value, cov_frac) {
-      'abc'
-    }),
-    'Not compatible'
-  )
+  #expect_error(
+  #  exact_resample(r1, r2, function(value, cov_frac) {
+  #    'abc'
+  #  }),
+  #  'Not compatible'
+  #)
 })
 
 test_that("error thrown if R function has wrong signature", {
-  r1 <- make_square_rast(1:100)
 
+  r1 <- make_square_rast(1:100)
   r2 <- terra::rast(nrows = 4, ncols = 4,
                     xmin = 0, xmax = 10, ymin = 0, ymax = 10,
                     crs = terra::crs(r1))

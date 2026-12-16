@@ -157,7 +157,7 @@ Rcpp::S4 CPP_resample(Rcpp::S4 & rast_in,
 
     out = valuesFn(out, values_out);
     return out;
-  } catch (std::exception & e) {
+  } catch (const std::exception & e) {
     // throw predictable exception class
 #ifdef __SUNPRO_CC
     // Rcpp::stop crashes CRAN Solaris build

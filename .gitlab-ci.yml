@@ -2,24 +2,30 @@ stages:
   - test
   - deploy
 
+default:
+  interruptible: true
+
 test-latest:
   stage: test
   image: rocker/geospatial:latest
   script:
-    - apt-get update && apt-get install --no-install-recommends -y devscripts
-    - R -e "devtools::install_dev_deps()"
+    - apt-get update && apt-get install --no-install-recommends -y devscripts r-cran-remotes r-cran-devtools
+    - R -e "install.packages(c('remotes', 'raster', 'terra', 'ncdf4'))"
+    - R -e "remotes::install_deps(dependencies = TRUE)"
     - R -e "devtools::document()"
     - R -e "devtools::check()"
     - R -e "install.packages(c('DT', 'covr')); covr::gitlab(quiet=FALSE)"
+  coverage: '/Coverage:\s*\d+\.\d+%/'
   artifacts:
+    expire_in: 1 week
     paths:
       - public
 
 test-devel:
   stage: test
-  image: rocker/geospatial:dev-osgeo
+  image: rocker/geospatial:devel
   script:
-    - apt-get update && apt-get install --no-install-recommends -y devscripts libproj22 libgdal30
+    - apt-get update && apt-get install --no-install-recommends -y devscripts r-cran-remotes r-cran-devtools
     - R -e "install.packages(c('raster', 'terra', 'ncdf4'))"
     - R -e "remotes::install_git('https://github.com/r-spatial/sf')"
     - R -e "devtools::document()"
@@ -27,9 +33,10 @@ test-devel:
 
 pages:
   stage: deploy
-  image: rocker/geospatial
+  image: rocker/geospatial:latest
   script:
     - apt-get update && apt-get install --no-install-recommends -y libharfbuzz-dev libfribidi-dev
+    - R -e "remotes::install_deps(dependencies = TRUE)"
     - R -e "install.packages('pkgdown')"
     - R -e "devtools::document()"
     - R -e "pkgdown::build_site()"
@@ -38,6 +45,5 @@ pages:
   artifacts:
     paths:
       - public
-  only:
-    - master
-    - gitlab-pages
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH == "gitlab-pages"'

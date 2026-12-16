@@ -24,7 +24,6 @@
 #include "exactextract/src/geos_utils.h"
 #include "exactextract/src/grid.h"
 #include "exactextract/src/matrix.h"
-#include "exactextract/src/raster_cell_intersection.h"
 #include "exactextract/src/raster_source.h"
 #include "exactextract/src/raster_stats.h"
 
@@ -35,7 +34,6 @@ using exactextract::subdivide;
 using exactextract::bounded_extent;
 using exactextract::Raster;
 using exactextract::RasterView;
-using exactextract::raster_cell_intersection;
 using exactextract::RasterStats;
 using exactextract::RasterSource;
 
@@ -107,8 +105,8 @@ Rcpp::List CPP_exact_extract(Rcpp::S4 & rast,
 
     common_grid = common_grid.crop(bbox);
 
-    auto coverage_fractions = raster_cell_intersection(common_grid, geos.handle, geom.get());
-    auto& cov_grid = coverage_fractions.grid();
+    const auto coverage_fractions = raster_cell_intersection_geos(common_grid, geos.handle, geom.get());
+    const auto& cov_grid = coverage_fractions.grid();
 
     // We can't construct an Rcpp::DataFrame with a variable number of columns
     // because of a bug in Rcpp (see https://github.com/RcppCore/Rcpp/pull/1099)
@@ -360,7 +358,7 @@ Rcpp::NumericMatrix CPP_stats(Rcpp::S4 & rast,
       auto cropped_grid = grid.crop(bbox);
 
       for (const auto &subgrid : subdivide(cropped_grid, max_cells_in_memory)) {
-        auto coverage_fraction = raster_cell_intersection(subgrid, geos.handle, geom.get());
+        auto coverage_fraction = raster_cell_intersection_geos(subgrid, geos.handle, geom.get());
         if (coverage_areas) {
           auto areas = get_area_raster(area_method, subgrid);
           for (size_t i = 0; i < coverage_fraction.rows(); i++) {
