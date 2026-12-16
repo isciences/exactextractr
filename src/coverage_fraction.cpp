@@ -77,13 +77,6 @@ Rcpp::S4 CPP_coverage_fraction(Rcpp::S4 & rast,
     }
   } catch (std::exception & e) {
     // throw predictable exception class
-#ifdef __SUNPRO_CC
-    // Rcpp::stop crashes CRAN Solaris build
-    // https://github.com/RcppCore/Rcpp/issues/1159
-    Rf_error(e.what());
-    return R_NilValue;
-#else
     Rcpp::stop(e.what());
-#endif
   }
 }
