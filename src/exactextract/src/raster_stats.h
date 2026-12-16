@@ -142,7 +142,7 @@ namespace exactextract {
          * The mean value of cells covered by this polygon, weighted
          * by the percent of the cell that is covered.
          */
-        float mean() const {
+        double mean() const {
             return sum() / count();
         }
 
@@ -155,7 +155,7 @@ namespace exactextract {
          * caller should replace undefined weights with a suitable default
          * before computing statistics.
          */
-         float weighted_mean() const {
+         double weighted_mean() const {
              return weighted_sum() / weighted_count();
          }
 
@@ -163,7 +163,7 @@ namespace exactextract {
           *  Meaningful only when the values of the weighting
           *  raster are between 0 and 1.
           */
-         float weighted_fraction() const {
+         double weighted_fraction() const {
              return weighted_sum() / sum();
          }
 
@@ -233,8 +233,8 @@ namespace exactextract {
          * The sum of raster cells covered by the polygon, with each raster
          * value weighted by its coverage fraction.
          */
-        float sum() const {
-            return (float) m_sum_xici;
+        double sum() const {
+            return m_sum_xici;
         }
 
         /**
@@ -245,8 +245,8 @@ namespace exactextract {
          * caller should replace undefined weights with a suitable default
          * before computing statistics.
          */
-        float weighted_sum() const {
-            return (float) m_sum_xiciwi;
+        double weighted_sum() const {
+            return m_sum_xiciwi;
         }
 
         /**
@@ -254,8 +254,8 @@ namespace exactextract {
          * covered by the polygon. Weights are not taken
          * into account.
          */
-        float count() const {
-            return (float) m_sum_ci;
+        double count() const {
+            return m_sum_ci;
         }
 
         /**
@@ -263,14 +263,14 @@ namespace exactextract {
          * covered by the polygon. Weights are not taken
          * into account.
          */
-        nonstd::optional<float> count(const T& value) const {
+        nonstd::optional<double> count(const T& value) const {
             const auto& entry = m_freq.find(value);
 
             if (entry == m_freq.end()) {
                 return nonstd::nullopt;
             }
 
-            return static_cast<float>(entry->second.m_sum_ci);
+            return entry->second.m_sum_ci;
         }
 
         /**
@@ -278,7 +278,7 @@ namespace exactextract {
          * a value that equals the specified value.
          * Weights are not taken into account.
          */
-        nonstd::optional<float> frac(const T& value) const {
+        nonstd::optional<double> frac(const T& value) const {
             auto count_for_value = count(value);
 
             if (!count_for_value.has_value()) {
@@ -293,7 +293,7 @@ namespace exactextract {
          * a value that equals the specified value.
          * Weights are not taken into account.
          */
-        nonstd::optional<float> weighted_frac(const T& value) const {
+        nonstd::optional<double> weighted_frac(const T& value) const {
             auto count_for_value = weighted_count(value);
 
             if (!count_for_value.has_value()) {
@@ -308,8 +308,8 @@ namespace exactextract {
          * by the polygon. Cell coverage fractions are taken
          * into account; values of a weighting raster are not.
          */
-        float variance() const {
-            return static_cast<float>(m_variance.variance());
+        double variance() const {
+            return m_variance.variance();
         }
 
         /**
@@ -317,8 +317,8 @@ namespace exactextract {
          * by the polygon, taking into account cell coverage
          * fractions and values of a weighting raster.
          */
-        float weighted_variance() const {
-            return static_cast<float>(m_weighted_variance.variance());
+        double weighted_variance() const {
+            return m_weighted_variance.variance();
         }
 
         /**
@@ -327,8 +327,8 @@ namespace exactextract {
          * are taken into account; values of a weighting
          * raster are not.
          */
-        float stdev() const {
-            return static_cast<float>(m_variance.stdev());
+        double stdev() const {
+            return m_variance.stdev();
         }
 
         /**
@@ -336,8 +336,8 @@ namespace exactextract {
          * touched by the polygon, taking into account cell
          * coverage fractions and values of a weighting raster.
          */
-        float weighted_stdev() const {
-            return static_cast<float>(m_weighted_variance.stdev());
+        double weighted_stdev() const {
+            return m_weighted_variance.stdev();
         }
 
         /**
@@ -346,8 +346,8 @@ namespace exactextract {
          * are taken into account; values of a weighting
          * raster are not.
          */
-        float coefficient_of_variation() const {
-            return static_cast<float>(m_variance.coefficent_of_variation());
+        double coefficient_of_variation() const {
+            return m_variance.coefficent_of_variation();
         }
 
         /**
@@ -359,8 +359,8 @@ namespace exactextract {
          * caller should replace undefined weights with a suitable default
          * before computing statistics.
          */
-        float weighted_count() const {
-            return (float) m_sum_ciwi;
+        double weighted_count() const {
+            return m_sum_ciwi;
         }
 
         /**
@@ -372,14 +372,14 @@ namespace exactextract {
          * caller should replace undefined weights with a suitable default
          * before computing statistics.
          */
-        nonstd::optional<float> weighted_count(const T& value) const {
+        nonstd::optional<double> weighted_count(const T& value) const {
             const auto& entry = m_freq.find(value);
 
             if (entry == m_freq.end()) {
                 return nonstd::nullopt;
             }
 
-            return static_cast<float>(entry->second.m_sum_ciwi);
+            return entry->second.m_sum_ciwi;
         }
 
         /**
