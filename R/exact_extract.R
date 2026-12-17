@@ -348,7 +348,7 @@ NULL
       warning("Weights provided but no requested operations use them.")
     }
 
-    if (inherits(weights, 'BasicRaster') && !is.na(sf::st_crs(x))) {
+    if (.isRaster(weights) && !is.na(sf::st_crs(x))) {
       if (is.na(sf::st_crs(weights))) {
         warning("No CRS specified for weighting raster; assuming it has the same CRS as the value raster.")
       } else if (sf::st_crs(x) != sf::st_crs(weights)) {

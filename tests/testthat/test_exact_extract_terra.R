@@ -136,6 +136,38 @@ test_that('SpatVector inputs handled', {
   )
 })
 
+test_that("CRC check works", {
+  # https://github.com/isciences/exactextractr/issues/123
+
+  r <- terra::rast(
+    nrows = 1, ncols = 2,
+    xmin = 500000, xmax = 502000,
+    ymin = 5000000, ymax = 5001000,
+    crs = "EPSG:32619"
+  )
+
+  w <- terra::rast(r)
+
+  terra::values(r) <- c(0, 100)
+  terra::values(w) <- c(1, 9)
+
+  terra::crs(w) <- "EPSG:32620"
+
+  p <- sf::st_as_sfc(
+    "POLYGON ((500000 5000000,
+               502000 5000000,
+               502000 5001000,
+               500000 5001000,
+               500000 5000000))",
+    crs = 32619
+  )
+
+  expect_error(
+    exact_extract(r, p, "weighted_mean", weights = w),
+    'Weighting raster does not have the same CRS'
+  )
+})
+
 test_that("issue #119 resolved", {
     require_geos_version("3.14.2")
 
