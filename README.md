@@ -8,7 +8,7 @@
 `exactextractr` is an R package that quickly and accurately summarizes raster
 values over polygonal areas, commonly referred to as _zonal statistics_. Unlike
 most zonal statistics implementations, it handles grid cells that are partially
-covered by a polygon. Despite this, it performs faster other packages for many
+covered by a polygon. Despite this, it performs faster than other packages for many
 real-world applications.
 
 ![Example Graphic](https://gitlab.com/isciences/exactextractr/-/raw/assets/readme/brazil_precip.png).
@@ -300,7 +300,7 @@ is below:
 brazil <- st_as_sf(geodata::gadm(country='BRA', level=1, path='.'))
 brazil_spat <- as(brazil, 'SpatVector')
 
-prec_rast <- getData('worldclim', var='prec', res=10)
+prec_rast <- geodata::worldclim_global(var='prec', res=10, path='.')
 prec_terra <- rast(prec_rast) 
 prec12_rast <- prec_rast[[12]]
 prec12_terra <- rast(prec_rast[[12]])
