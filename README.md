@@ -219,8 +219,8 @@ of minimum and maximum temperatures, and a
 of cell areas.
 
 ```r
-tmin <- getData('worldclim', var = 'tmin', res = 10)
-tmax <- getData('worldclim', var = 'tmax', res = 10)
+tmin <- geodata::worldclim_global(var = 'tmin', res = 10, path = '.')
+tmax <- geodata::worldclim_global(var = 'tmax', res = 10, path = '.')
 
 temp <- stack(tmin[[12]], tmax[[12]])
 
@@ -257,7 +257,7 @@ In this example, the mean temperature for each municipality is returned for
 each altitude category.
 
 ```r
-altitude <- getData('alt', country = 'BRA')
+altitude <- geodata::elevation_30s(country = 'BRA', path='.')
 
 prec_for_altitude <- exact_extract(prec[[12]], brazil, function(prec, frac, alt) {
   # ignore cells with unknown altitude
@@ -297,7 +297,7 @@ package and somewhat faster than the `terra` package. An example benchmark
 is below:
 
 ```r
-brazil <- st_as_sf(getData('GADM', country='BRA', level=1))
+brazil <- st_as_sf(geodata::gadm(country='BRA', level=1, path='.'))
 brazil_spat <- as(brazil, 'SpatVector')
 
 prec_rast <- getData('worldclim', var='prec', res=10)
