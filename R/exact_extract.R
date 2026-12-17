@@ -166,7 +166,7 @@ setGeneric("exact_extract", function(x, y, ...)
 #' and work with all inputs in a single data frame.
 #'
 #' @param     x a `RasterLayer`, `RasterStack`, `RasterBrick`, or `SpatRaster`
-#' @param     y a `sf`, `sfc`, `SpatialPolygonsDataFrame`, or `SpatialPolygons`
+#' @param     y a `sf`, `sfc`, `SpatVector`, `SpatialPolygonsDataFrame`, or `SpatialPolygons`
 #'            object with polygonal geometries
 #' @param     fun an optional function or character vector, as described below
 #' @param     weights  a weighting raster to be used with the `weighted_mean`
