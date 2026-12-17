@@ -125,6 +125,17 @@ test_that('include_* arguments supported for terra inputs', {
   )
 })
 
+test_that('SpatVector inputs handled', {
+  ras <- terra::rast(make_square_raster(1:100))
+  circ <- make_circle(3, 2, 4, sf::st_crs(ras))
+  terra_circ <- as(circ, 'SpatVector')
+
+  expect_equal(
+    exact_extract(ras, circ, include_cell=TRUE, include_xy=TRUE),
+    exact_extract(ras, terra_circ, include_cell=TRUE, include_xy=TRUE)
+  )
+})
+
 test_that("issue #119 resolved", {
     require_geos_version("3.14.2")
 
